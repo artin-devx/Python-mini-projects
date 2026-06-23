@@ -19,7 +19,7 @@ def random_number(start: int = 0, stop: int = 100) -> int:
     return random.randint(start, stop)
 
 
-def evaluate_guess(user_guess: int, computer_number: int) -> Result:
+def evaluate_guess(user_guess: int, target_number: int) -> Result:
     """
     Compare the user's guess with the target number.
 
@@ -27,9 +27,9 @@ def evaluate_guess(user_guess: int, computer_number: int) -> Result:
     :param int computer_number: The target number.
     :return Result: Comparison result (EQUAL, TOO_LOW, or TOO_HIGH).
     """
-    if user_guess == computer_number:
+    if user_guess == target_number:
         return Result.EQUAL
-    elif user_guess < computer_number:
+    elif user_guess < target_number:
         return Result.TOO_LOW
     else:
         return Result.TOO_HIGH    
@@ -42,7 +42,35 @@ def calculate_score(attempts: int) -> int:
     :param int attempts: Number of guesses made by the player.
     :return int: Calculated score.
     """
-    return max(100 - (attempts -1) * 10, 0)
+    return max(100 - (attempts - 1) * 10, 0)
+
+
+def save_score(score: int, file_path: str = "number_gusser/score.txt") -> None:
+    """
+    Save a score to the score file.
+
+    :param int score: Score to be save.
+    :param str file_path: Path to the score file, defaults to "number_gusser/score.txt".
+    """
+    with open(file_path, 'a') as score_file:
+        score_file.write(f'{score}\n')
+
+
+def get_best_score(file_path: str = "number_gusser/score.txt") -> int:
+    """
+    Get the highest score stored in the score file.
+
+    :param str file_path: Path to the score file, defaults to "number_gusser/score.txt"
+    :return int: Highest score found in the file.
+    """
+    try:
+        with open(file_path, 'r') as file:
+            scores = [int(line.strip()) for line in file if line.strip()]
+        
+        return max(scores) if scores else 0
+    
+    except FileNotFoundError:
+        return 0
 
 
 def start_game() -> None:
@@ -65,7 +93,7 @@ def start_game() -> None:
             
             attempt += 1
             score = calculate_score(attempts=attempt)
-            result = evaluate_guess(user_guess=user_guess, computer_number=target_number)
+            result = evaluate_guess(user_guess=user_guess, target_number=target_number)
             if result == Result.TOO_LOW:
                 print("Your guess is too low.")
             
@@ -73,19 +101,25 @@ def start_game() -> None:
                 print("Your guess is too high.")
             
             else:
-                print("Congratulation. You won!")
+                print("Congratulations. You won!")
+                save_score(score=score)
                 print(f"Your Score is: {score}")
+                print(f"Beast Score in {get_best_score()}")
+
                 while True:
-                    case = input("Do you want continue?(yes: Y, no: N)").upper()
-                    if case == 'N':
+                    play_again = input("Do you want continue? (Y/N): ").upper()
+                    
+                    if play_again == 'N':
                         print("Thank you for playing the game. Goodbye.")
                         return
-                    elif case == 'Y':
+                    
+                    elif play_again == 'Y':
                         target_number = random_number()
                         attempt = 0
                         break
+                    
                     else:
-                        print("Invalid input! Pleas try again")
+                        print("Invalid input! Please try again")
 
 
         except ValueError:
