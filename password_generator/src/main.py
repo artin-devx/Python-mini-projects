@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 import secrets 
+from string import ascii_letters, digits, punctuation
 
 
 class PasswordGenerator(ABC):
@@ -38,7 +39,51 @@ class PinCode(PasswordGenerator):
         return ''.join(str(secrets.randbelow(10)) for _ in range(self._length))
 
 
+class RandomPassword(PasswordGenerator):
+    """
+    Generate cryptographically secure random passwords.
+    """
+    def __init__(
+            self,
+            length: int = 4,
+            include_numbers: bool = False,
+            include_symbols: bool = False,
+        ) -> None:
+        """
+        initial a random password generator.
+
+        :param length: Length of the password. Must be at least 4.
+        :param include_numbers: Whether to include digits in the password.
+        :param include_symbols: Whether to include punctuation symbols in the password.
+        :raises ValueError: If ``length`` is less than 4.
+        """
+        self._chars = ascii_letters
+        self.include_numbers = include_numbers
+        self.include_symbols = include_symbols
+        if length < 4:
+            raise ValueError("Password length must be at least 4.")
+        
+        self._length = length
+
+        if self.include_numbers:
+            self._chars += digits
+            
+        if self.include_symbols:
+            self._chars += punctuation
+
+    def generate(self) -> str:    
+        """
+        Generate and return a random password.
+
+        :return: A randomly generated password.
+        """    
+        return ''.join(secrets.choice(self._chars) for _ in range(self._length))
+    
+
 if __name__ == "__main__":
-    generator = PinCode(length=5)
-    pin = generator.generate()
-    print(pin)
+    pin_generator = PinCode(length=5)
+    pin = pin_generator.generate()
+
+    random_generator = RandomPassword(length=8, include_numbers=True, include_symbols=True)
+    random_pass = random_generator.generate()
+    print(pin, random_pass)
