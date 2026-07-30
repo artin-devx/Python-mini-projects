@@ -36,7 +36,10 @@ class PinCode(PasswordGenerator):
 
         :return: The generated PIN code.
         """
-        return ''.join(str(secrets.randbelow(10)) for _ in range(self._length))
+        return ''.join(
+            str(secrets.randbelow(10))
+            for _ in range(self._length)
+        )
 
 
 class RandomPassword(PasswordGenerator):
@@ -50,7 +53,7 @@ class RandomPassword(PasswordGenerator):
             include_symbols: bool = False,
         ) -> None:
         """
-        initial a random password generator.
+        Initial a random password generator.
 
         :param length: Length of the password. Must be at least 4.
         :param include_numbers: Whether to include digits in the password.
@@ -58,17 +61,17 @@ class RandomPassword(PasswordGenerator):
         :raises ValueError: If ``length`` is less than 4.
         """
         self._chars = ascii_letters
-        self.include_numbers = include_numbers
-        self.include_symbols = include_symbols
+        self._include_numbers = include_numbers
+        self._include_symbols = include_symbols
         if length < 4:
             raise ValueError("Password length must be at least 4.")
         
         self._length = length
 
-        if self.include_numbers:
+        if self._include_numbers:
             self._chars += digits
             
-        if self.include_symbols:
+        if self._include_symbols:
             self._chars += punctuation
 
     def generate(self) -> str:    
@@ -77,7 +80,28 @@ class RandomPassword(PasswordGenerator):
 
         :return: A randomly generated password.
         """    
-        return ''.join(secrets.choice(self._chars) for _ in range(self._length))
+        while True:
+            password = ''.join(
+                secrets.choice(self._chars)
+                for _ in range(self._length)
+            )
+            check_char = any(ch in ascii_letters for ch in password)
+            check_number = (
+                any(num in digits for num in password)
+                if self._include_numbers else True
+            )
+            check_symbol = (
+                any(symbol in punctuation for symbol in password)
+                if self._include_symbols else True
+            )
+            check_all = all((
+                check_char,
+                check_number,
+                check_symbol
+            ))
+
+            if check_all:
+                return password
     
 
 if __name__ == "__main__":
