@@ -152,8 +152,8 @@ class MemorablePasswordGenerator(PasswordGenerator):
         :return: The generated password.
         """
         selected_words = secrets.SystemRandom().sample(
-            self._vocabulary,
-            self._words_number
+            population=self._vocabulary,
+            k=self._words_number
         )
 
         if self._random_case:
@@ -161,7 +161,7 @@ class MemorablePasswordGenerator(PasswordGenerator):
                 self.apply_random_case(selected_words=selected_words)
             )
         else:
-            return self._separator.join(selected_words)
+            return self._separator.join([word.lower() for word in selected_words])
         
     def apply_random_case(self, selected_words: list[str]) -> list[str]:
         """
