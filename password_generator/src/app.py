@@ -17,7 +17,8 @@ col1, col2, col3 = st.columns(3)
 if "Pin" in password_type:
     password_length = col1.slider("Select password length:", 4, 10)
     password = PinGenerator(length=password_length)
-    col1.code(password.generate(), language=None)
+    if col1.button("Generate password", key="pin_generate"):
+        col1.code(password.generate(), language=None)
 
 if "Random password" in password_type:
     password_length = col2.slider("Select password length:", 6, 12)
@@ -28,7 +29,8 @@ if "Random password" in password_type:
         include_numbers=include_numbers,
         include_symbols=include_symbols
     )
-    col2.code(password.generate(), language=None)
+    if col2.button("Generate password", key="random_generate"):
+        col2.code(password.generate(), language=None)
 
 if "Memorable password" in password_type:
     words_number = col3.slider("Choose number of words:", 3, 9)
@@ -44,4 +46,5 @@ if "Memorable password" in password_type:
         separator=separator,
         vocabulary=None
     )
-    col3.code(password.generate(), language=None)
+    if col3.button("Generate password", key="memorable_generate"):
+        col3.code(password.generate(), language=None)
