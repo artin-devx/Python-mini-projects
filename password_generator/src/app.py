@@ -1,36 +1,40 @@
 import streamlit as st
 
-from src.main import PinGenerator, RandomPassword, MemorablePasswordGenerator
+from src.main import (
+    PinGenerator,
+    RandomPassword,
+    MemorablePasswordGenerator
+)
 
 st.title("Password Generator")
 
 password_type = st.multiselect(
-    "Choose password type:",
-    ["PinCode", "Random password", "Memmorable password"]
+    "Choose a password type:",
+    ["Pin", "Random password", "Memorable password"]
 )
 
 col1, col2, col3 = st.columns(3)
-if "PinCode" in password_type:
-    password_length = col1.slider("Choose password length:", 4, 10)
+if "Pin" in password_type:
+    password_length = col1.slider("Select password length:", 4, 10)
     password = PinGenerator(length=password_length)
-    col1.code(password.generate())
+    col1.code(password.generate(), language=None)
 
 if "Random password" in password_type:
-    password_length = col2.slider("Choose password length:", 6, 12)
-    include_number = col2.checkbox("Include number")
-    includ_symboles = col2.checkbox("include symboles")
+    password_length = col2.slider("Select password length:", 6, 12)
+    include_numbers = col2.checkbox("Include numbers")
+    include_symbols = col2.checkbox("Include symbols")
     password = RandomPassword(
         length=password_length,
-        include_numbers=include_number,
-        include_symbols=includ_symboles
+        include_numbers=include_numbers,
+        include_symbols=include_symbols
     )
-    col2.code(password.generate())
+    col2.code(password.generate(), language=None)
 
-if "Memmorable password" in password_type:
+if "Memorable password" in password_type:
     words_number = col3.slider("Choose number of words:", 3, 9)
-    random_case = col3.checkbox("Random capitalize")
+    random_case = col3.checkbox("Random capitalization")
     separator = col3.selectbox(
-        "choose seperator or write what you want:",
+        "choose or enter a separator",
         ['', '-', '_', '/', '@', '#'],
         accept_new_options=True
     )
@@ -40,4 +44,4 @@ if "Memmorable password" in password_type:
         separator=separator,
         vocabulary=None
     )
-    col3.code(password.generate())
+    col3.code(password.generate(), language=None)
