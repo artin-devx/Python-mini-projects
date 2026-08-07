@@ -15,23 +15,20 @@ password_type = st.multiselect(
 )
 
 col1, col2, col3 = st.columns(3)
-if "Pin" in password_type:
-    password_length = col1.slider("Select password length:", 4, 10)
-    password = PinGenerator(length=password_length)
-    if col1.button("Generate password", key="pin_generate"):
-        col1.code(password.generate(), language=None)
 
-if "Random password" in password_type:
-    password_length = col2.slider("Select password length:", 6, 12)
-    include_numbers = col2.checkbox("Include numbers")
-    include_symbols = col2.checkbox("Include symbols")
+def pin_generator(password_length, container):
+    if container.button("Generate password", key="pin_generate"):
+        password = PinGenerator(length=password_length)
+        container.code(password.generate(), language=None)
+
+def random_password_generator(password_length, include_numbers, include_symbols, container):
     password = RandomPassword(
         length=password_length,
         include_numbers=include_numbers,
         include_symbols=include_symbols
     )
-    if col2.button("Generate password", key="random_generate"):
-        col2.code(password.generate(), language=None)
+    if container.button("Generate password", key="random_generate"):
+        container.code(password.generate(), language=None)
 
 def input_word():
     words = col3.text_input("Enter words with(_)", )
@@ -45,19 +42,9 @@ def input_word():
         else:
             return words.split("_")
 
-if "Memorable password" in password_type:
-    words_number = col3.slider("Choose number of words:", 3, 9)
-    random_case = col3.checkbox("Random capitalization")
-    separator = col3.selectbox(
-        "choose or enter a separator",
-        ['', '-', '_', '/', '@', '#'],
-        accept_new_options=True
-    )
-    vocabulary = None
-    if col3.checkbox("user words"):
-        vocabulary = input_word()
+def memorabal_password_generator(words_number, random_case, separator, vocabulary, container):
 
-    if col3.button("Generate password", key="memorable_generate"):
+    if container.button("Generate password", key="memorable_generate"):
         password = MemorablePasswordGenerator(
             words_number=words_number,
             random_case=random_case,
@@ -65,3 +52,50 @@ if "Memorable password" in password_type:
             vocabulary=vocabulary
         )
         col3.code(password.generate(), language=None)
+
+def run_app():
+    if "Pin" in password_type:
+        password_length = col1.slider("Select password length:", 4, 10)
+        pin_generator(password_length=password_length, container=col1)
+
+    if "Random password" in password_type:
+        password_length = col2.slider("Select password length:", 6, 12)
+        include_numbers = col2.checkbox("Include numbers")
+        include_symbols = col2.checkbox("Include symbols")
+        random_password_generator(
+            password_length=password_length,
+            include_numbers=include_numbers,
+            include_symbols=include_symbols,
+            container=col2
+        )
+        
+    if "Memorable password" in password_type:
+        words_number = col3.slider("Choose number of words:", 3, 9)
+        random_case = col3.checkbox("Random capitalization")
+        separator = col3.selectbox(
+            "choose or enter a separator",
+            ['', '-', '_', '/', '@', '#'],
+            accept_new_options=True
+        )
+        vocabulary = None
+        if col3.checkbox("user words"):
+            vocabulary = input_word()
+            memorabal_password_generator(
+                words_number=words_number,
+                random_case=random_case,
+                separator=separator,
+                vocabulary=vocabulary,
+                container=col3
+            )
+
+        else:
+            memorabal_password_generator(
+                words_number=words_number,
+                random_case=random_case,
+                separator=separator,
+                vocabulary=vocabulary,
+                container=col3
+            )
+
+if __name__ == "__main__":
+    run_app()
