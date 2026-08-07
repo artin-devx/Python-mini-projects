@@ -30,17 +30,20 @@ def random_password_generator(password_length, include_numbers, include_symbols,
     if container.button("Generate password", key="random_generate"):
         container.code(password.generate(), language=None)
 
-def input_word():
-    words = col3.text_input("Enter words with(_)", )
-    if col3.button("enter words"):
-        if len(words.split("_")) != 3:
-            col3.write("words must be 3.")
-        for i in words:
-            if (i not in ascii_letters) and (i != '_'):
-                col3.write("words must be letters with (_) seperator.")
-                break
-        else:
-            return words.split("_")
+def input_word(words_number):
+    words = col3.text_input("Enter words with(_)")
+    if words == "":
+        return "empty"
+    
+    for i in words:
+        if (i not in ascii_letters) and (i != '_'):
+            col3.write("words must be letters with (_) seperator.")
+            return "empty"
+    if len([word for word in words.split("_") if word != ""]) != words_number:
+        col3.write(f"words must be {words_number}.")
+        return "empty"
+    else:
+        return words.split("_")
 
 def memorabal_password_generator(words_number, random_case, separator, vocabulary, container):
 
@@ -79,7 +82,9 @@ def run_app():
         )
         vocabulary = None
         if col3.checkbox("user words"):
-            vocabulary = input_word()
+            vocabulary = input_word(words_number=words_number)
+            if vocabulary == "empty":
+                return
             memorabal_password_generator(
                 words_number=words_number,
                 random_case=random_case,
