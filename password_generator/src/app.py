@@ -1,3 +1,4 @@
+from string import ascii_letters
 import streamlit as st
 
 from src.main import (
@@ -32,6 +33,18 @@ if "Random password" in password_type:
     if col2.button("Generate password", key="random_generate"):
         col2.code(password.generate(), language=None)
 
+def input_word():
+    words = col3.text_input("Enter words with(_)", )
+    if col3.button("enter words"):
+        if len(words.split("_")) != 3:
+            col3.write("words must be 3.")
+        for i in words:
+            if (i not in ascii_letters) and (i != '_'):
+                col3.write("words must be letters with (_) seperator.")
+                break
+        else:
+            return words.split("_")
+
 if "Memorable password" in password_type:
     words_number = col3.slider("Choose number of words:", 3, 9)
     random_case = col3.checkbox("Random capitalization")
@@ -40,11 +53,15 @@ if "Memorable password" in password_type:
         ['', '-', '_', '/', '@', '#'],
         accept_new_options=True
     )
-    password = MemorablePasswordGenerator(
-        words_number=words_number,
-        random_case=random_case,
-        separator=separator,
-        vocabulary=None
-    )
+    vocabulary = None
+    if col3.checkbox("user words"):
+        vocabulary = input_word()
+
     if col3.button("Generate password", key="memorable_generate"):
+        password = MemorablePasswordGenerator(
+            words_number=words_number,
+            random_case=random_case,
+            separator=separator,
+            vocabulary=vocabulary
+        )
         col3.code(password.generate(), language=None)
