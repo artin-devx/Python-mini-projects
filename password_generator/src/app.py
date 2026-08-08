@@ -13,8 +13,8 @@ st.image("./images/download.jpg", width=1000)
 st.title("Password Generator", text_alignment="center")
 st.write(
     (
-        "in here you can generat a password like "
-        "Pin Code, Random Password, Memmorable Password."
+        "in here you can generate a password like "
+        "Pin Code, Random Password, Memorable Password."
     )
 )
 
@@ -26,6 +26,7 @@ password_types = st.multiselect(
 col1, col2, col3 = st.columns(3)
 
 def pin_generator(password_length, container):
+    """Generate and display a PIN password."""
 
     if container.button("Generate password", key="pin_generate"):
         password = PinGenerator(length=password_length)
@@ -37,6 +38,7 @@ def random_password_generator(
         include_symbols,
         container
     ):
+    """Generate and display a random password."""
     password = RandomPassword(
         length=password_length,
         include_numbers=include_numbers,
@@ -47,6 +49,7 @@ def random_password_generator(
         container.code(password.generate(), language=None)
 
 def get_user_words(words_number, container):
+    """Get and validate a list of words entered by the user."""
     words = container.text_input("Enter words separated by '_':")
 
     if words == "":
@@ -73,7 +76,7 @@ def memorable_password_generator(
         vocabulary,
         container
     ):
-
+    """Generate and display a memorable password."""
     if container.button("Generate password", key="memorable_generate"):
         password = MemorablePasswordGenerator(
             words_number=words_number,
@@ -84,6 +87,7 @@ def memorable_password_generator(
         container.code(password.generate(), language=None)
 
 def run_app():
+    """Run the Streamlit password generator application."""
     if "Pin" in password_types:
         password_length = col1.slider("Select password length:", 4, 10)
         pin_generator(password_length=password_length, container=col1)
