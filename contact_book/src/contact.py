@@ -6,7 +6,7 @@ class Contact():
             email_adress: str | None = None,
         ):
         self.name = name
-        self.phone_number = phone_number
+        self.phone_number = str(phone_number)
         self.email_asress = email_adress
 
     def generate_contact(self):

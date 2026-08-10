@@ -11,11 +11,14 @@ class ContactManager():
     def view_contact(self):
         print(self.contacts)
 
-    def delete_contact(self):
-        ...
+    def search_contact(self, contact_info):
+        for contact in self.contacts:
+            for info in contact:
+                if contact_info in info:
+                    print(contact)
 
     def update_contact(self):
         pass
 
-    def search_contact(self):
-        pass
+    def delete_contact(self):
+        ...

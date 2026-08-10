@@ -50,7 +50,8 @@ def main():
             contact_manager.view_contact()
 
         elif user_choice == 3:
-            ...
+            contact_info = input("Enter contact name or phone or email:")
+            contact_manager.search_contact(contact_info=contact_info)
 
         elif user_choice == 4:
             ...
