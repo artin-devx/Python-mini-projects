@@ -54,7 +54,17 @@ def main():
             contact_manager.search_contact(contact_info=contact_info)
 
         elif user_choice == 4:
-            ...
+            contact = input("Enter contact name or phone or email:")
+
+            if not contact_manager.search_contact(contact_info=contact):
+                print("There is no contact with this information.")
+
+            else:
+                name = input("Enter contact name:")
+                phone_number = input("Enter contact phone number:")
+                email_adress = input("Enter contact email adress(Enter to pass):")
+                contact_manager.update_contact(contact_info=contact, contact_changes=[name, phone_number, email_adress])
+
 
         elif user_choice == 5:
             ...

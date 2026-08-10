@@ -16,9 +16,15 @@ class ContactManager():
             for info in contact:
                 if contact_info in info:
                     print(contact)
-
-    def update_contact(self):
-        pass
+                    return True
+        return False
+                    
+    def update_contact(self, contact_info, contact_changes):
+        for contact in self.contacts:
+            if contact_info in contact:
+                self.contacts[
+                    self.contacts.index(contact)
+                ] = contact_changes
 
     def delete_contact(self):
         ...
