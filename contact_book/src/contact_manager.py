@@ -26,5 +26,7 @@ class ContactManager():
                     self.contacts.index(contact)
                 ] = contact_changes
 
-    def delete_contact(self):
-        ...
+    def delete_contact(self, contact_info):
+        for contact in self.contacts:
+            if contact_info in contact:
+                self.contacts.remove(contact)

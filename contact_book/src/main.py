@@ -4,6 +4,7 @@ from src.contact_manager import ContactManager
 
 def main():
     contact_manager = ContactManager()
+
     while True:
         try:
             user_choice = int(
@@ -20,6 +21,7 @@ def main():
                     )
                 )
             )
+
         except ValueError:
             print("Invalid input. Pleas try again.")
 
@@ -63,11 +65,18 @@ def main():
                 name = input("Enter contact name:")
                 phone_number = input("Enter contact phone number:")
                 email_adress = input("Enter contact email adress(Enter to pass):")
-                contact_manager.update_contact(contact_info=contact, contact_changes=[name, phone_number, email_adress])
-
+                contact_manager.update_contact(
+                    contact_info=contact, 
+                    contact_changes=[name, phone_number, email_adress]
+                )
 
         elif user_choice == 5:
-            ...
+            contact = input("Enter contact name or phone or email:")
+            if not contact_manager.search_contact(contact_info=contact):
+                print("There is no contact with this information.")
+
+            else:
+                contact_manager.delete_contact(contact_info=contact)
 
 if __name__ == "__main__":
     main()
