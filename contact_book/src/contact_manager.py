@@ -3,10 +3,13 @@ from src.contact import Contact
 
 class ContactManager():
     def __init__(self) -> None:
-        self.contacts = {}
+        self.contacts = []
 
-    def add_contact(self):
-        ...
+    def add_contact(self, contact_information):
+        self.contacts.append(contact_information)
+
+    def view_contact(self):
+        print(self.contacts)
 
     def delete_contact(self):
         ...

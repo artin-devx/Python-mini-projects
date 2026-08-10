@@ -1,5 +1,5 @@
 class Contact():
-    def __inti__(
+    def __init__(
             self,
             name: str,
             phone_number: int,
@@ -8,3 +8,7 @@ class Contact():
         self.name = name
         self.phone_number = phone_number
         self.email_asress = email_adress
+
+    def generate_contact(self):
+        return [self.name, self.phone_number, self.email_asress]
+        
