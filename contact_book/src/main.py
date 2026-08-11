@@ -49,34 +49,50 @@ def main():
             contact_manager.add_contact(new_contact.generate_contact())
 
         elif user_choice == 2:
-            contact_manager.view_contact()
+            for contact in contact_manager.view_contact():
+                print(
+                        (
+                            f"name: {contact[0]}"
+                            f"\nphone_number: {contact[1]}"
+                            f"\nemail: {contact[2]}"
+                            "\n------------------------------------------"
+                        )
+                )
 
         elif user_choice == 3:
             contact_info = input("Enter contact name or phone or email:")
-            contact_manager.search_contact(contact_info=contact_info)
+            contact = contact_manager.search_contact(contact_info)
+
+            if contact is None:
+                print("Contact not found.")
+                continue
+
+            print(contact)
 
         elif user_choice == 4:
-            contact = input("Enter contact name or phone or email:")
+            contact_info = input("Enter contact name or phone or email:")
+            name = input("Enter contact name:")
+            phone_number = input("Enter contact phone number:")
+            email_adress = input("Enter contact email adress(Enter to pass):")
+            contact = contact_manager.update_contact(
+                contact_info=contact_info, 
+                contact_changes=[name, phone_number, email_adress]
+            )
 
-            if not contact_manager.search_contact(contact_info=contact):
-                print("There is no contact with this information.")
+            if contact is None:
+                print("Contact not found.")
 
             else:
-                name = input("Enter contact name:")
-                phone_number = input("Enter contact phone number:")
-                email_adress = input("Enter contact email adress(Enter to pass):")
-                contact_manager.update_contact(
-                    contact_info=contact, 
-                    contact_changes=[name, phone_number, email_adress]
-                )
+                print("Contact updated.")
 
         elif user_choice == 5:
-            contact = input("Enter contact name or phone or email:")
-            if not contact_manager.search_contact(contact_info=contact):
-                print("There is no contact with this information.")
-
-            else:
-                contact_manager.delete_contact(contact_info=contact)
+            contact_info = input("Enter contact name or phone or email:")
+            contact = contact_manager.delete_contact(contact_info)
+            
+            if contact is None:
+                print("Contact not found.")
+                continue
+            print(contact)
 
 if __name__ == "__main__":
     main()

@@ -9,24 +9,38 @@ class ContactManager():
         self.contacts.append(contact_information)
 
     def view_contact(self):
-        print(self.contacts)
+        return self.contacts
 
-    def search_contact(self, contact_info):
-        for contact in self.contacts:
+    def check_contact(self, contact_info):
+        for index, contact in enumerate(self.contacts):
             for info in contact:
                 if contact_info in info:
-                    print(contact)
-                    return True
-        return False
+                    return index
+
+        return None
+
+    def search_contact(self, contact_info):
+        contact_index = self.check_contact(contact_info=contact_info)
+
+        if contact_index is None:
+            return None
+        
+        return self.contacts[contact_index]
                     
     def update_contact(self, contact_info, contact_changes):
-        for contact in self.contacts:
-            if contact_info in contact:
-                self.contacts[
-                    self.contacts.index(contact)
-                ] = contact_changes
+        contact_index = self.check_contact(contact_info=contact_info)
 
+        if contact_index is None:
+            return None
+        
+        self.contacts[contact_index] = contact_changes
+        return True
+    
     def delete_contact(self, contact_info):
-        for contact in self.contacts:
-            if contact_info in contact:
-                self.contacts.remove(contact)
+        contact_index = self.check_contact(contact_info=contact_info)
+
+        if contact_index is None:
+            return None
+        
+        return self.contacts.pop(contact_index)
+    
